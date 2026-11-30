@@ -4,6 +4,8 @@
 
 **日本語**　連続整数を並べた反魔方陣を、整数の外枠で一回り大きな魔方陣にできるでしょうか。答えは「できない」です。たとえば中央が 4×4 なら、その対角線 2 本の合計は、外枠の条件からは 4 の倍数、反魔方陣の条件からは 4 で割って余り 1 または 3 になります。外枠に分数を許せば、どんな 4×4 反魔方陣にも 4 分の 1 刻みで枠を作れます。
 
+**Two rings suffice for every order-four core.** Every 4×4 normal antimagic square, with 24 added to each entry, occurs at the centre of a normal 8×8 magic square on 1 through 64. The original arrangement is preserved. 一重の整数枠が不可能だったのに対し、二重ならすべての 4×4 反魔方陣を通常の魔方陣に埋め込めます。[Proof, example and constructor](two-rings/README.md)
+
 ## The proof
 
 A line is a row, column or either main diagonal. An **antimagic** square of order $m$ contains $m^2$ consecutive integers exactly once and its $2m+2$ line sums are consecutive integers, also without repetition. We allow any translate of the usual labels $1,\ldots,m^2$. The order-one case cannot have four distinct line sums. Take $m\ge2$.

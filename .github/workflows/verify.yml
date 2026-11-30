@@ -8,6 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: python3 verify.py
+      - run: python3 -B two-rings/check.py
+      - run: python3 -B two-rings/find_blocks.py
       - name: Install Elan
         run: |
           curl -fsSLO https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz
