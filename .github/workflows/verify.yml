@@ -8,13 +8,14 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: python3 verify.py
-      - uses: leanprover/lean-action@v1
-        with:
-          auto-config: false
-          use-mathlib-cache: false
-          use-github-cache: false
+      - name: Install Elan
+        run: |
+          curl -fsSLO https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz
+          tar -xzf elan-x86_64-unknown-linux-gnu.tar.gz elan-init
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - run: lake update
         env:
           MATHLIB_NO_CACHE_ON_UPDATE: 1
-      - run: lake exe cache get Mathlib/Tactic/LinearCombination.lean Mathlib/Tactic/Linarith.lean
-      - run: lake env lean --wfail Obstruction.lean
+      - run: lake exe cache get Mathlib/Tactic/LinearCombination.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean
+      - run: lake env lean -DwarningAsError=true Obstruction.lean
