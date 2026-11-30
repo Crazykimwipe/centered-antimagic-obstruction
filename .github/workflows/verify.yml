@@ -17,5 +17,5 @@ jobs:
       - run: lake update
         env:
           MATHLIB_NO_CACHE_ON_UPDATE: 1
-      - run: lake exe cache get Mathlib/Tactic/LinearCombination.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean
+      - run: lake exe cache get Mathlib.Tactic.LinearCombination Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
       - run: lake env lean -DwarningAsError=true Obstruction.lean

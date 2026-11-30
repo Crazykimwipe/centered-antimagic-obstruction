@@ -40,7 +40,7 @@ With [Elan](https://github.com/leanprover/elan) installed, run the following fro
 
 ~~~sh
 lake update
-lake exe cache get Mathlib/Tactic/LinearCombination.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean
+lake exe cache get Mathlib.Tactic.LinearCombination Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
 lake env lean Obstruction.lean
 ~~~
 
@@ -48,6 +48,6 @@ lake env lean Obstruction.lean
 
 ## Problem history
 
-Kurchan exhibited the opposite nesting, with a magic centre inside an antimagic square, before asking about reversing it. His chapter uses consecutive entries and line sums spaced by one. Luis Rodríguez Rosa's example on Carlos Rivera's Puzzle 263 uses primes and line sums spaced by two. [Puzzle 263 and its solutions](https://www.primepuzzles.net/puzzles/puzz_263.htm)
+Kurchan exhibited the opposite nesting, with a magic centre inside an antimagic square, before asking about reversing it. His chapter uses consecutive entries and line sums spaced by one. J. C. Rosa's example on Carlos Rivera's Puzzle 263 uses primes and line sums spaced by two. [Puzzle 263 and its solutions](https://www.primepuzzles.net/puzzles/puzz_263.htm)
 
 Research initiated by Crazykimwipe. Proof and verification code prepared with OpenAI Codex. Searches of the author's materials and English and Spanish descriptions of the problem did not identify a prior published resolution under the chapter's definition. Historical priority remains unconfirmed.
