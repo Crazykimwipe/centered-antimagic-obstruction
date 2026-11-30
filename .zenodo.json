@@ -1,0 +1,13 @@
+{
+  "title": "Magic borders of antimagic squares: one-ring obstruction and two-ring completions",
+  "description": "A one-ring impossibility theorem for centred antimagic squares and a two-ring construction for every normal order-four core. Includes Lean arithmetic proofs and finite certificates.",
+  "creators": [
+    {
+      "name": "Crazykimwipe"
+    }
+  ],
+  "version": "2.0.1",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "other-closed"
+}
