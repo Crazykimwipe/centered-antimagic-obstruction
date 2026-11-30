@@ -36,7 +36,7 @@ python verify.py
 
 Python 3.9+ and the standard library suffice. The checker compares every cell coefficient in the geometric identity for outer orders 3 through 64 and tests every possible diagonal pair for inner orders 2 through 128. It also constructs rational borders with exact fractions. The universal proof is above.
 
-With [Elan](https://github.com/leanprover/elan) installed, run the following from this directory. The Lean file proves the border algebra, the integral mean, and the universal contradiction from the displayed aggregate equalities and extremal bounds. The derivation of those hypotheses from the array and the rational construction are given in the text.
+With [Elan](https://github.com/leanprover/elan) installed, run the following from this directory. The Lean file proves the integral mean and the universal contradiction from the border and total-sum equalities and two distinct diagonals inside the consecutive interval. It derives the bounds on the mean from those endpoints. The derivation of the sum identities from board cells and the rational construction are given in the text.
 
 ~~~sh
 lake update

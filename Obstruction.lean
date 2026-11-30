@@ -46,4 +46,28 @@ theorem obstruct (m t magic r low diag : ℤ) (hm : 2 ≤ m)
     rw [minus] at lineTotal
     linear_combination lineTotal + border - rowMean
 
+/-- Replace the mean bounds by the endpoint and distinctness conditions on the
+two diagonal sums, and derive the border identity from the four sides. -/
+theorem from_diagonals (m t magic r low a b corners : ℤ) (hm : 2 ≤ m)
+    (rowMean : 2*r = m*(2*t+m*m+1))
+    (sides : 4*magic = (m+2)*magic - m*r + corners)
+    (trim : a+b = 2*magic - corners)
+    (total : (m+1)*(2*low+2*m+1) = 2*m*r + (a+b))
+    (aLow : low ≤ a) (bLow : low ≤ b)
+    (aHigh : a ≤ low+2*m+1) (bHigh : b ≤ low+2*m+1)
+    (different : a ≠ b) : False := by
+  have positive : 0 < m := by omega
+  have minPair : 2*low+1 ≤ a+b := by omega
+  have maxPair : a+b ≤ 2*low+4*m+1 := by omega
+  apply obstruct m t magic r low (a+b) hm rowMean
+      (core_diagonals m magic (m*r) corners (a+b) sides trim) total
+  · by_contra! small
+    have h := mul_lt_mul_of_pos_left small positive
+    nlinarith only [h, total, maxPair]
+  · by_contra! large
+    have h := mul_lt_mul_of_pos_left large positive
+    nlinarith only [h, total, minPair]
+
+#print axioms from_diagonals
+
 end CenteredAntimagic
